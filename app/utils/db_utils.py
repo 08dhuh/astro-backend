@@ -1,7 +1,8 @@
+import os
 from sqlmodel import Session, select
-from sqlalchemy.sql import text
-from app.database.models.hr_models import Isochrone, ZAMS, StarCluster,ClusterUBV, engine
-
+#from sqlalchemy.sql import text
+from schema.hr_models import Isochrone, ZAMS, StarCluster,ClusterUBV
+from schema.database import engine, DATABASE_PATH
 
 # def get_existing_tables():
 #     """Returns a list of tables in the database."""
@@ -19,6 +20,8 @@ from app.database.models.hr_models import Isochrone, ZAMS, StarCluster,ClusterUB
 
 def is_database_ready():
     """Check if tables exist and have data."""
+    if not os.path.exists(DATABASE_PATH) or os.path.getsize(DATABASE_PATH) == 0:
+        return False
     with Session(engine) as session:
         has_isochrones = session.exec(select(Isochrone)).first() is not None
         has_zams = session.exec(select(ZAMS)).first() is not None

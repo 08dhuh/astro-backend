@@ -11,7 +11,7 @@ from app.services.isochrone_service import load_isochrones_into_memory
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     if not is_database_ready():
-        print("Database is not ready. Run `python app/database/init_db.py` to populate it.")
+                print("Database is not ready. Build it in astro-data with `poetry run python init_db.py`.")
     else:
         load_isochrones_into_memory(app=app)
     yield

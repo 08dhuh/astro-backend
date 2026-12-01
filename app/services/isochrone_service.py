@@ -1,8 +1,8 @@
 from fastapi import FastAPI
 import numpy as np
 from sqlmodel import Session, select
-from app.database.models.hr_models import Isochrone, engine
-
+from schema.hr_models import Isochrone
+from schema.database import engine
 
 def load_isochrones_into_memory(app: FastAPI):
     with Session(engine) as session:

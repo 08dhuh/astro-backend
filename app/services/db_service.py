@@ -2,8 +2,8 @@ from fastapi import FastAPI
 from sqlmodel import Session, select
 from sqlalchemy.sql import text
 from sqlalchemy.exc import SQLAlchemyError
-from app.database.models.hr_models import StarCluster, ZAMS, ClusterUBV, Isochrone, engine
-
+from schema.hr_models import StarCluster, ZAMS, ClusterUBV, Isochrone
+from schema.database import engine
 
 # TODO: centralised logging
 
