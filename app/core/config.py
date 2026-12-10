@@ -1,7 +1,7 @@
 from pydantic import BaseSettings
 
 class Settings(BaseSettings):
-    app_name: str = "Astro Lab Backend"
+    app_name: str = "LUMOS Backend"
     debug: bool = True
 
     class Config:
