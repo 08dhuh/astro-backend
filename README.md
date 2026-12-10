@@ -1,10 +1,10 @@
-# Astro Lab Backend
+# LUMOS Backend
 
-Astro Lab Backend is a FastAPI-based application designed for astronomy and astrophysics data processing.
+LUMOS Backend is a FastAPI-based application designed for astronomy and astrophysics data processing.
 
 ---
 
-The Astro Lab consists of three repos:
+LUMOS consists of three repos:
 
 - [astro-front](https://github.com/08dhuh/astro-front): the frontend web application
 - astro-backend: this repository
